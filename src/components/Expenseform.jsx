@@ -93,6 +93,7 @@ export default function Expenseform() {
                 <select id="category" name="category" 
                     value={formData.category}
                     onChange={handlechange}>
+                        
                     <option value="">Select category</option>
                     <option value="Food">Food</option>
                     <option value="Shopping">Shopping</option>

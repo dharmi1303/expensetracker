@@ -2,12 +2,25 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.css";
 import Homepage from "./pages/Homepage";
 import AddExpensepage from "./pages/AddExpensepage";
+import ExpenseDetails from "./components/ExpenseDetails";
+import Layout from "./Layout/Layout";
+import Loginpage from "./pages/LoginPage";
+import PrivateRoutes from "./auth/PrivateRoutes";
+import ExpenseItemPage from "./pages/ExpenseItemPage";
 
 function App(){
 const route=createBrowserRouter([
-    {path:'/',element:<Homepage/>},
-    {path:'/add-expense',element:<AddExpensepage/>}
-])
+    {path:"/",element:(<PrivateRoutes><Layout/></PrivateRoutes>),
+        children:[{path:'/',element:<Homepage/>},
+    {path:'/add-expense',element:<AddExpensepage/>},
+    {path: '/expense-items',element:<ExpenseItemPage/>},
+    {path: '/expenseDetails/:id',element:<ExpenseDetails/>}],
+    },
+{path:"/login",element:<Loginpage/>},
+
+
+]);
+
  return (
   <>
   

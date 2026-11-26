@@ -1,8 +1,8 @@
 .Expenselist {
     width: 75%;
     margin: 40px auto;
-    background-color: rgb(253, 251, 253);
-    color: black;
+    background-color: #ffffff;
+    color: #2b2a2a;
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 8px 20px rosybrown;
@@ -17,7 +17,7 @@
 }
 
 .list-search h1 {
-    color: black;
+    color: #2b2a2a;
     font-size: 26px;
     font-weight: 600;
     margin: 0;
@@ -25,7 +25,7 @@
 
 .list-help {
     margin-top: 6px;
-    color: rgb(249, 246, 249);
+    color: #6b7280;
     font-size: 14px;
 }
 
@@ -34,18 +34,18 @@
 .list-search input {
     padding: 8px 12px;
     border-radius: 6px;
-    border: 1px solid rgb(153, 70, 236);
+    border: 1px solid #ccc;
     outline: none;
     margin-left: 10px;
     font-size: 14px;
-    background-color: antiquewhite;
+    background-color: #ffffff;
     color: black;
 }
 
 .list-search select:focus,
 .list-search input:focus {
-    border-color: rgb(184, 133, 231);
-    box-shadow: 0 0 0 2px rgb(24, 44, 105);
+    border-color: #5A7ACD;
+    box-shadow: 0 0 0 2px rgba(90, 122, 205,0.15);
 }
 
 /* Table */
@@ -58,8 +58,8 @@
 
 /* Table header */
 .Expenselist th {
-    background-color: rgb(111, 68, 240);
-    color: aliceblue;
+    background-color: #5A7ACD;
+    color: #ffffff;
     padding: 12px;
     text-align: left;
     font-weight: 500;
@@ -68,14 +68,14 @@
 /* Table Rows */
 .Expenselist td {
     padding: 12px;
-    border-bottom: 1px solid rgb(224, 201, 247);
-    color: rgb(19, 18, 18);
-    background-color: aliceblue;
+    border-bottom: 1px solid #eee;
+    color: #2b2a2a;
+    background-color: #ffffff;
 }
 
 /* Table Hover Effect */
 .Expenselist tbody tr:hover td {
-    background-color: aliceblue;
+    background-color: #ffffff;
 }
 
 /* Action Button */
@@ -88,7 +88,7 @@
 /* Edit Button */
 .btn-edit {
     background-color: #FEB05D;
-    color: rgb(22, 22, 22);
+    color: #2b2a2a;
     border: none;
     padding: 6px 12px;
     border-radius: 6px;
@@ -98,14 +98,14 @@
 }
 
 .btn-edit:hover {
-    background-color: #FEB05D;
+    background-color: #fda737;
     transform: translateY(-2px);
 }
 
 /* Delete Button */
 .btn-delete {
     background-color: #e74c3c;
-    color: rgb(22, 22, 22);
+    color: #ffffff;
     border: none;
     padding: 6px 12px;
     border-radius: 6px;
@@ -141,14 +141,14 @@
     font-weight: 600;
     text-align: right;
     background-color: aliceblue;
-    color: black;
+    color: #2b2a2a;
 }
 
 /* Empty State */
 .no-data {
     text-align: center;
     padding: 20px;
-    color: beige;
+    color: #888;
 }
 
 /* Loding and error message */
@@ -159,5 +159,5 @@
 }
 
 .items-error {
-    color: rgb(241, 9, 47);
+    color: #e74c3c;
 }
