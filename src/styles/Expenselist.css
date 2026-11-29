@@ -1,11 +1,11 @@
 .Expenselist {
     width: 75%;
     margin: 40px auto;
-    background-color: #ffffff;
+    background-color: rgb(253, 251, 253);
     color: #2b2a2a;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 8px 20px rosybrown;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .Expenselist.dark {
@@ -13,20 +13,19 @@
     color: #ffffff;
 }
 
-.Expenselist.dark .list-search h1,
+.Expenselist.dark.list-search h1, 
 .Expenselist.dark td {
     color: #ffffff;
 }
 
 .Expenselist.dark td {
     background-color: #374151;
-    border-bottom-color: #4b5563;
+    border-bottom-color: #4b5663;
 }
 
 .Expenselist.dark tr:hover td {
     background-color: #4b5563;
 }
-
 
 /* header +search */
 .list-search {
@@ -59,7 +58,7 @@
     margin-left: 10px;
     font-size: 14px;
     background-color: #ffffff;
-    color: black;
+    color: #2b2a2a;
 }
 
 .list-search select:focus,
@@ -142,7 +141,7 @@
 /* View Button */
 .btn-readmore {
     background: linear-gradient(135deg, #587bd3,#1940b4);
-    color: aliceblue;
+    color: #ffffff;
     border: none;
     padding: 6px 14px;
     border-radius: 6px;
@@ -160,7 +159,7 @@
 .expense-total td {
     font-weight: 600;
     text-align: right;
-    background-color: aliceblue;
+    background-color: #ffffff;
     color: #2b2a2a;
 }
 

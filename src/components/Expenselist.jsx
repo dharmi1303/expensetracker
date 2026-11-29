@@ -8,12 +8,12 @@ import { useTheme } from '../context/ThemeContext';
 function Expenselist() {
     const {theme} = useTheme();
     const [expenses, setExpenses] = useState([]);
-    const [deleteExpense, setDeleteExpense] = useState(null);
-    const [filter, setFilter] = useState('all');
+    const [filter,setFilter] = useState('all');
     const [searchTerm, setSearchTerm] = useState('');
+    const [deleteExpense, setDeleteExpense] = useState(null);
     const [openModel, setOpenModel] = useState(false);
     const [editId, setEditId] = useState(null);
-    const navigate = useNavigate();
+    const Navigate = useNavigate();
 
     const loadExpenses = () => {
     const savedExpenses = JSON.parse(localStorage.getItem("expenses") || "[]");
@@ -31,12 +31,14 @@ function Expenselist() {
     0
     );
 
+    // filtered expense
     const filteredExpenses = expenses.filter((item) => {
         const matchesCategory = filter === 'all' || item.category === filter;
         const matchesSearch = item.description.toLowerCase().includes(searchTerm.toLowerCase());
         return matchesCategory && matchesSearch;
     });
 
+    // handler
     const handleFilterChange = (e) => {
         setFilter(e.target.value);
     };
@@ -64,11 +66,10 @@ function Expenselist() {
         setOpenModel(true);
     };
 
-    // read more handler
-    const handleReadMore = (id) => {
-        navigate(`/expenseDetails/${id}`);
+    // Read more handler
+    const handlerReadMore = (id) => {
+        Navigate(`/expenseDetails/${id}`);
     };
-
 return (
     <>
     <div className={`Expenselist ${theme}`}>
@@ -82,7 +83,7 @@ return (
 
             <div>
                 <select value={filter} onChange={handleFilterChange}>
-                    <option value="all">All categories</option>
+                    <option value= "all">All categories</option>
                     <option value="Food">Food</option>
                     <option value="Shopping">Shopping</option>
                     <option value="Transportation">Transportation</option>
@@ -124,9 +125,8 @@ return (
                         onClick={() => setDeleteExpense(expenses)}>Delete</button>
                         <button className="btn-edit" 
                         onClick={() => editHandler(expenses.id)}>Edit</button>
-
-                        <button className="btn-readmore" onClick={() => handleReadMore(expenses.id)}>
-                            View</button>
+                        <button className="btn-readmore" 
+                        onClick={() => handlerReadMore(expenses.id)}>View</button>
                     </td>
                 </tr>
             ))):(<>

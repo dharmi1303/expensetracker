@@ -4,9 +4,9 @@ import '../styles/HomePage.css'
 
 export default function Homepage() {
     const {theme} = useTheme();
-    
+
     return(
-        <main className={`home-page ${theme}`}>
+        <main className={`home-page ${theme}`}>    
         <Expenselist/>
         </main>
     );
