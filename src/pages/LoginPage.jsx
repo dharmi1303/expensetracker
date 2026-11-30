@@ -1,23 +1,23 @@
 import { useNavigate } from "react-router-dom";
-import "../styles/Loginpage.css";
+import "../styles/Login.css";
 import { useState } from "react";
 import { FaWallet } from "react-icons/fa";
 import logo from "../assets/image.png";
+import { toast } from "react-toastify";
 
-function Loginpage() {
+export default function LoginPage() {
   const navigate = useNavigate();
 
-  const [formData, setformData] = useState({
+  const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
   });
-
   const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setformData((prev) => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -33,74 +33,80 @@ function Loginpage() {
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
     }
-    if (!formData.password) {
+    if (!formData.password.trim()) {
       newErrors.password = "Password is required";
     } else if (formData.password.length < 6) {
       newErrors.password = "Password must be at least 6 characters";
     }
-
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
+
     localStorage.setItem("user", JSON.stringify(formData));
+    toast.success("login successfully");
     navigate("/");
   };
+
   return (
     <div className="login-page">
-      {/*left swction*/}
-      <div className="login-left">
-        <img src={logo} alt="logo" />
-        <h1>personal expense tracker</h1>
-        <p>tracker,mange & control your daily expenses easiy </p>
-      </div>
-      <div className="login-right">
-        <div className="login-card">
-          <div className="header-row">
-            <FaWallet className="login-icon" />
-            <h3 className="app-title">welcome Back</h3>
-          </div>
-          <h2 className="login-title">login now</h2>
+        {/*LEFT SECTION */}
+            <div className="login-left">
+                <img src={logo} alt="Logo" />
+                <h1>Personal Expense Tracker</h1>
+                <p>Track, manage & control your daily expenses easily</p>
+            </div>
 
-          <form onSubmit={handleSubmit} >
-            <label>Name</label>
-            <input
-              type="text"
-              name="name"
-              placeholder="Enter Name"
-              value={formData.name}
-              onChange={handleChange}
-            />
-            {errors.name && <p className="validattion">{errors.name}</p>}
+            {/* RIGHT SECTION */}
+            <div className="login-right">
+                <div className="login-card">
+                    <div className="header-row">
+                        <FaWallet className="login-icon" />
+                        <h3 className="app-title">Welcome Back</h3>
+                    </div>
 
-            <label>Email</label>
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter address"
-              value={formData.email}
-              onChange={handleChange}
-            />
-            {errors.email && <p className="validation">{errors.email}</p>}
+                    <h2 className="login-title" >Login Now!</h2>
 
-            <label>Password</label>
-            <input
-              type="password"
-              name="password"
-              placeholder="password"
-              value={formData.password}
-              onChange={handleChange}
-            />
-            {errors.password && <p className="validation">{errors.password}</p>}
+                    <form onSubmit={handleSubmit} noValidate>
+                        <label>Name</label>
+                        <input 
+                            type="text" 
+                            name="name"
+                            placeholder="Enter name"
+                            value={formData.name}
+                            onChange={handleChange}                            
+                        />
+                        {errors.name && <p className="validation">{errors.name}</p>}
 
-            <button type="submit" className="signin-btn">
-              SIGN IN
-            </button>
-          </form>
-        </div>
-      </div>
+                        <label>Email</label>
+                        <input 
+                            type="email"
+                            name="email"
+                            placeholder="Email address"
+                            value={formData.email}
+                            onChange={handleChange}
+                        />
+                        {errors.email && <p className="validation">{errors.email}</p>}
+
+                        <label>Password</label>
+                        <input 
+                            type="password"
+                            name="password"
+                            placeholder="Password"
+                            value={formData.password}
+                            onChange={handleChange}
+                        />
+
+                        {errors.password && <p className="validation">{errors.password}</p>}
+
+                        <button type="submit" className="signin-btn">
+                            SIGN IN
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
     </div>
   );
 }
-
-export default Loginpage;
