@@ -52,11 +52,9 @@ export default function ExpenseList() {
     const updatedExpenses = expenses.filter((item) => item.id !== id);
 
     localStorage.setItem("expenses", JSON.stringify(updatedExpenses));
-
     setExpenses(updatedExpenses);
     setDeleteExpense(null);
-    toast.success("Data  Deleted  successfully");
-
+    toast.success("Data deleted successfully!");
   };
 
   const editHandler = (id) => {
@@ -120,7 +118,6 @@ export default function ExpenseList() {
                   <td>{expense.category}</td>
                   <td className="table-action">
                     <button
-                      type="button"
                       className="btn-delete"
                       onClick={() => setDeleteExpense(expense)}
                     >

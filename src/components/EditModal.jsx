@@ -46,8 +46,7 @@ function EditModal({ editId, onClose, onUpdate }) {
     );
 
     localStorage.setItem("expenses", JSON.stringify(updatedExpenses));
-    toast.success(" Edit  successfully");
-
+    toast.success("data edited successfully!");
     onUpdate();
     onClose();
   };

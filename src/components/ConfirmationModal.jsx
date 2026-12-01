@@ -34,6 +34,7 @@ function ConfirmationModal({
           </button>
 
           <button
+            type="button"
             className="confirmation-delete"
             onClick={onConfirm}
           >

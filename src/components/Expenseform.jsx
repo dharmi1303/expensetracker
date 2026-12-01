@@ -48,7 +48,7 @@ const handleSubmit=(e)=>{
     const expenses = JSON.parse(localStorage.getItem('expenses') || '[]');
     const newExpense = { ...formData, id: uuidv4()};
     localStorage.setItem('expenses', JSON.stringify([...expenses, newExpense]));
-    toast.success("expense added successfully");
+    toast.success("Expense added successfully!");
     navigate("/");
 }
     return (

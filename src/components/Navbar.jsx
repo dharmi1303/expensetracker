@@ -11,9 +11,9 @@ export default function Navbar(){
     const logout = () => {
         localStorage.removeItem('user');
         navigate('/login');
-        toast.success(" Logout  successfully");
+         toast.success("Logout successfully!");
     };
-    
+
     return(
         <div className="main-container">
             <div className="nav-container">
@@ -42,8 +42,7 @@ export default function Navbar(){
 
                 <button className="links logout-btn" onClick={logout}>
                     Logout
-                    </button>
-                
+                </button>
             </div>
 
             </div>

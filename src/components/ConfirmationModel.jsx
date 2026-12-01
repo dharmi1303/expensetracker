@@ -1,4 +1,3 @@
-
 import "../styles/ConfirmationModel.css";
 import { useTheme } from "../context/ThemeContext";
 

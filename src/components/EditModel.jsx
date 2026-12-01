@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import '../styles/EditModel.css'
 import { useTheme } from '../context/ThemeContext';
+import { toast } from 'react-toastify';
 
 
 function EditModel({ editId, onClose, onUpdate }) {
@@ -40,6 +41,7 @@ function EditModel({ editId, onClose, onUpdate }) {
         );
 
         localStorage.setItem("expenses", JSON.stringify(updatedExpenses));
+         toast.success("Edit successfully!");
         onUpdate();
         onClose();
     };
